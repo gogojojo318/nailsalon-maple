@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap" rel="stylesheet">
+
+
+  <title>Nail SALON Maple</title>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 左：三本線メニュー -->
+      <a class="button_container" id="menuBtn" href="#">
+        <div class="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <small>MENU</small>
+      </a>
+
+      <!-- 右：ナビ -->
+      <nav class="header-nav">
+        <a href="index.html">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#access">ACCESS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- トップ画像（文字を画像の上に重ねる） -->
+  <main class="hero">
+    <!-- 背景画像はCSSで指定（後で差し替え簡単） -->
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-sub">Home Nail Salon</p>
+      <h1 class="hero-title"><span class="maple">Maple</span></h1>
+      <p class="hero-lead">指先から、毎日に小さなときめきを。</p>
+
+      <div class="hero-actions">
+        <a class="hero-cta" href="reserve.html">予約する</a>
+        <a class="hero-ghost" href="#about">サロンについて</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- メニュー（開閉） -->
+  <nav class="drawer" id="drawer" aria-hidden="true">
+    <!-- <button class="drawer-close" aria-label="メニューを閉じる" id="closeBtn">×</button> -->
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#access">ACCESS</a>
+    <a href="reserve.html">RESERVE</a>
+  </nav>
+
+  <div class="backdrop" id="backdrop"></div>
+
+
+  <section class="about" id="about">
+
+    <h2 class="section-title">
+      <span class="section-sub">Concept</span>
+      ABOUT
+    </h2>
+    <div class="about-inner">
+
+      <!-- 左：画像 -->
+      <div class="about-media">
+        <img src="images/home.jpg" alt="ホームサロンの落ち着いた空間">
+      </div>
+
+      <!-- 右：テキスト -->
+      <div class="about-body">
+        <p class="about-lead">
+          自宅の一室で、ゆったりと過ごせる<br>
+          プライベートネイルサロン。
+        </p>
+
+        <p class="about-text">
+          Nail SALON Maple は、忙しい毎日の中でもほっと一息つける、小さなホームサロンです。
+        </p>
+
+        <p class="about-text">
+          周りを気にせず、あなただけの時間を大切に。指先から気分が上がる、そんなひとときをご提供します。
+        </p>
+
+        <!-- ここが“なんとかしたい”の正解：特徴を短く見せる -->
+        <ul class="about-points">
+          <li>完全予約制で落ち着ける</li>
+          <li>丁寧なカウンセリング</li>
+          <li>子連れOK</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="menu" id="menu">
+    <h2 class="section-title">MENU</h2>
+    <div class="slider slider--split" id="slider">
+
+      <article class="split-card">
+        <div class="split-media">
+          <img src="./images/nail_1.jpg" alt="デザインネイル">
+        </div>
+
+        <div class="split-body">
+          <h3>HAND(オフ込み)</h3>
+          <ul class="price-list">
+            <li><span>ワンカラー</span><span>¥5,500</span></li>
+            <li><span>グラデ</span><span>¥6,000</span></li>
+            <li><span>フレンチ</span><span>¥6,500</span></li>
+            <li><span>デザイン</span><span>応相談</span></li>
+            <li><span>自店・他店 ハンドジェルオフのみ10本</span><span>¥3,500</span></li>
+            <li><span>その他</span><span>応相談</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="gallery" id="gallery">
+    <h2 class="section-title">GALLERY</h2>
+
+    <div class="gallery-slider">
+
+      <div class="gallery-card">
+        <img src="images/nail_1.jpg" alt="ネイルデザイン1">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/nail_2.jpg" alt="ネイルデザイン2">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/nail_3.jpg" alt="ネイルデザイン3">
+      </div>
+
+      <div class="gallery-card">
+        <img src="images/nail_4.jpg" alt="ネイルデザイン4">
+      </div>
+
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <h2 class="section-title">ACCESS</h2>
+
+    <div class="access-inner">
+      <div class="access-info">
+        <dl class="access-list">
+          <div>
+            <dt>所在地</dt>
+            <dd>群馬県伊勢崎市エリア（※架空の設定です）</dd>
+          </div>
+          <div>
+            <dt>営業時間</dt>
+            <dd>10:00 – 18:00（最終受付 16:30）</dd>
+          </div>
+          <div>
+            <dt>定休日</dt>
+            <dd>不定休</dd>
+          </div>
+          <div>
+            <dt>アクセス</dt>
+            <dd>最寄り駅から車で約10分／駐車場1台あり（※イメージ）</dd>
+          </div>
+        </dl>
+
+        <p class="access-note">
+          ※こちらはポートフォリオ用の架空サイトです。実在の店舗・住所はありません。
+        </p>
+
+        <div class="access-actions">
+          <a class="access-btn" href="reserve.html">予約する</a>
+          <a class="access-link" href="#contact">お問い合わせ</a>
+        </div>
+      </div>
+
+      <div class="access-map" aria-label="地図のイメージ">
+        <div class="map-placeholder">
+          MAP（イメージ）
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">CONTACT</h2>
+
+    <div class="contact-inner">
+      <p class="contact-text">
+        ご予約・お問い合わせは下記フォームよりお気軽にご連絡ください。
+      </p>
+
+      <form class="contact-form">
+        <input type="text" placeholder="お名前">
+        <input type="email" placeholder="メールアドレス">
+        <textarea placeholder="お問い合わせ内容"></textarea>
+        <button type="submit">送信する</button>
+      </form>
+    </div>
+  </section>
+
+
+
+  <footer>
+    <small>&copy;Maple</small>
+  </footer>
+
+
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+
+    const openDrawer = () => {
+      menuBtn.classList.add('is-active');              // ← 追加（×に変形）
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-show');
+      drawer.setAttribute('aria-hidden', 'false');
+      menuBtn.setAttribute('aria-expanded', 'true');   // ← 追加
+    };
+
+    const closeDrawer = () => {
+      menuBtn.classList.remove('is-active');           // ← 追加（元に戻す）
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-show');
+      drawer.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');  // ← 追加
+    };
+
+    // MENUボタンで開閉（トグル）
+    menuBtn.addEventListener('click', (e) => {
+      e.preventDefault(); // ← aタグなので必須
+      const isOpen = drawer.classList.contains('is-open');
+      isOpen ? closeDrawer() : openDrawer();           // ← トグルにする
+    });
+
+    // 背景クリックで閉じる
+    backdrop.addEventListener('click', closeDrawer);
+
+    // メニュー内リンクを押したら閉じる（これ超おすすめ）
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', closeDrawer);
+    });
+
+    // Escキーで閉じる（これもあると上品）
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  </script>
+
+
+</body>
+
+</html>

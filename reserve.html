@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap" rel="stylesheet">
+  <title>Reserve | Nail SALON Maple</title>
+</head>
+
+<body>
+
+  <!-- ヘッダー（LPと同じ） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="button_container" id="menuBtn" href="#">
+        <div class="burger">
+          <span></span><span></span><span></span>
+        </div>
+        <small>MENU</small>
+      </a>
+
+      <nav class="header-nav">
+        <a href="index.html">HOME</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#access">ACCESS</a>
+        <a href="index.html#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ドロワー -->
+  <nav class="drawer" id="drawer" aria-hidden="true">
+    <a href="index.html#menu">MENU</a>
+    <a href="index.html#gallery">GALLERY</a>
+    <a href="index.html#access">ACCESS</a>
+    <a href="index.html#contact">CONTACT</a>
+    <a href="reserve.html">RESERVE</a>
+  </nav>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- 予約ページ本体 -->
+  <main class="reserve">
+    <h1 class="section-title reserve-title">RESERVE</h1>
+
+    <div class="reserve-inner">
+      <p class="reserve-lead">
+        ご希望の日時とメニューを選んで送信してください。<br>
+        ※こちらはポートフォリオ用の架空フォームです。
+      </p>
+
+      <form class="reserve-form">
+        <div class="form-grid">
+          <label class="form-item">
+            <span>お名前</span>
+            <input type="text" placeholder="例：山田 花子" required>
+          </label>
+
+          <label class="form-item">
+            <span>メールアドレス</span>
+            <input type="email" placeholder="example@mail.com" required>
+          </label>
+
+          <label class="form-item">
+            <span>電話番号（任意）</span>
+            <input type="tel" placeholder="090-xxxx-xxxx">
+          </label>
+
+          <label class="form-item">
+            <span>メニュー</span>
+            <select required>
+              <option value="">選択してください</option>
+              <option>ワンカラー（¥5,500）</option>
+              <option>グラデ（¥6,000）</option>
+              <option>フレンチ（¥6,500）</option>
+              <option>デザイン（応相談）</option>
+              <option>オフのみ（¥3,500）</option>
+            </select>
+          </label>
+
+          <label class="form-item">
+            <span>希望日</span>
+            <input type="date" required>
+          </label>
+
+          <label class="form-item">
+            <span>希望時間</span>
+            <select required>
+              <option value="">選択してください</option>
+              <option>10:00</option><option>11:00</option><option>12:00</option>
+              <option>13:00</option><option>14:00</option><option>15:00</option>
+              <option>16:00</option><option>17:00</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-item">
+          <span>備考（デザイン希望など）</span>
+          <textarea placeholder="例：ピンク系 / 長さ出し希望 / オフあり など"></textarea>
+        </label>
+
+        <div class="reserve-actions">
+          <button class="reserve-submit" type="submit">この内容で送信する</button>
+          <a class="reserve-back" href="index.html">トップへ戻る</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <small>&copy;Maple</small>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+
+    const openDrawer = () => {
+      menuBtn.classList.add('is-active');
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-show');
+      drawer.setAttribute('aria-hidden', 'false');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeDrawer = () => {
+      menuBtn.classList.remove('is-active');
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-show');
+      drawer.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    menuBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = drawer.classList.contains('is-open');
+      isOpen ? closeDrawer() : openDrawer();
+    });
+
+    backdrop.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // 送信はダミー（ページ遷移させない）
+    document.querySelector('.reserve-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('送信しました（※ポートフォリオ用のダミーです）');
+    });
+  </script>
+
+</body>
+</html>
